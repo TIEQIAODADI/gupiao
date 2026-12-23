@@ -8,9 +8,20 @@
    box.replaceChildren();
    for(const [label,v] of items){let x=add(box,'div',label);add(x,'b',v??'—')}
  }
- let last='';
+ let last='',light=null,attempt=0,waiting=false;
+ async function refreshLight(){
+   if(waiting||typeof fetch!=='function'||Date.now()-attempt<55000||state.data?.daily)return;
+   waiting=true;attempt=Date.now();
+   try{
+     const r=await fetch('/api/snapshot?view=daily',{cache:'no-store',signal:AbortSignal.timeout(30000)});
+     const z=r.ok?await r.json():null;
+     light=z?.daily?z:null;
+   }catch(e){light=null}finally{waiting=false;draw()}
+ }
  function draw(){
-  const d=state.data,a=d?.daily;
+  if(state.data?.daily)light=null;
+  else if(!state.pending)refreshLight();
+  const d=state.data?.daily?state.data:light,a=d?.daily;
   const now=Date.now(),local=new Date(now+28800000).toISOString(),today=local.slice(0,10),time=local.slice(11,16);
   const age=t=>now-Date.parse(String(t||'').replace(' ','T')+'+08:00');
   const active=a?.until===today&&time>='09:25';

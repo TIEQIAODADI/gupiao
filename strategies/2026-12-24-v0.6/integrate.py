@@ -35,6 +35,15 @@ def patch(root,target):
 
 
 # 异步快照缓存''')
+            change('            self._json(data)\n            return\n\n        if path == "/api/execution":','''            if qs.get("view", [""])[0] == "daily":
+                # Minimal authenticated projection for private reports. Never send account details.
+                data = {"ts": data.get("ts"), "state": data.get("state"), "daily": data.get("daily"),
+                        "asof": (data.get("meta", {}).get("leader") or {}).get("day"),
+                        "sections": sorted(data.keys())}
+            self._json(data)
+            return
+
+        if path == "/api/execution":''')
         else:
             change('/app.js?v=20261224clean5','/app.js?v=20261224daily6')
             change('aria-label="TradingDesk 尾盘选股"','aria-label="TradingDesk 每日选股"')
