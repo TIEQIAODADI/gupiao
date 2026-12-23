@@ -1,0 +1,30 @@
+<div id="d6">
+ <div class="d6-grid">
+  <article class="d6-hero">
+   <div class="d6-line"><b>每日选股　/　行业龙头确认</b><span id="d6-date">核对收盘日期</span></div>
+   <div class="d6-message" aria-live="polite">
+    <h1 id="d6-head">正在核对最新快照</h1>
+    <p id="d6-why">核验期间不展示旧候选。</p>
+    <div id="d6-detail" hidden></div>
+   </div>
+   <div class="d6-metrics" id="d6-funnel"></div>
+  </article>
+  <article class="d6-proof">
+   <div class="d6-line"><b>上线后验证</b><span id="d6-gate">等待模拟数据</span></div>
+   <div id="d6-track" role="progressbar" aria-label="已平仓模拟样本" aria-valuemin="0" aria-valuemax="20"><i></i></div>
+   <div id="d6-proof" class="d6-metrics"></div>
+   <div id="d6-note"></div>
+   <details><summary>查看准入条件和模拟流水</summary><div id="d6-checks"></div><div id="d6-events"></div></details>
+  </article>
+ </div>
+ <div class="d6-bottom">
+  <span>每日最多 1 只　·　仅供人工判断　·　不自动下单</span>
+  <details><summary>选股和退出规则</summary>
+   <p>交易日 15:40 后扫描。行业至少 10 只股票，均涨幅 ≥ 2%，领先样本市场 ≥ 1.5 个百分点，至少 70% 上涨，成交额放大倍数中位数 ≥ 1.25。前五日没有触发同一条件且累计日均涨幅之和低于 5%。</p>
+   <p>从符合条件的行业中优先选相对最强行业的第一名。再等一天，行业仍领先、至少一半上涨，个股涨幅在 0% 到 5% 之间，且市场开关允许，才记录模拟信号。没有通过时不递补。</p>
+   <p>仅下一个工作日有效，遇休市作废。回调 1% 限价，按模拟成交价计算 ±4% 退出线。买入日不卖，通常第 5 个交易日退出；跳空、停牌或跌停可能扩大亏损和延长持有。</p>
+   <p>模拟本金 1.5 万元。单笔含费上限取 3,000 元、权益 20% 和现金中的最低值，计划止损损失不超过权益 1% 且不超过 150 元。实际账户以页面已记录的数据为准，请核对未登记持仓。</p>
+   <p>仅用上线后模拟统计。佣金双边万 2.5、每边最低 5 元，过户费双边万 0.1，卖出印花税万 5，单边滑点万 5。压力测试对相同交易按双倍滑点复算。通过也不保证盈利。</p>
+  </details>
+ </div>
+</div>
