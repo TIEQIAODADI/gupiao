@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112f37"><meta name="version" content="20261225v8">
+<title>五日波段 · TradingDesk</title>
+<style>
+:root{--bg:#f1f5f5;--ink:#112c37;--muted:#59717a;--line:#dce6e7;--sea:#087967;--mint:#82ebca;--red:#c74740;--green:#078467;--navy:#102f39}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Inter",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:var(--sea)}[hidden]{display:none!important}
+.wrap{max-width:1210px;padding:0 26px;margin:auto}
+header{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line)}
+.top,.row,.logo,nav,.action,.pairs,.split,.line,.legend,.ticker,.item,.meter,.data{display:flex;align-items:center}
+.top,.row,.pairs,.split,.line,.item,.data{justify-content:space-between;gap:12px}
+.top{min-height:72px}.logo{gap:11px;font-weight:780;font-size:18px;letter-spacing:-.4px;line-height:1.2}
+.logo small{display:block;font-size:10px;letter-spacing:1.3px;color:var(--muted);margin-top:4px}
+nav{gap:24px}nav button{padding:24px 2px 21px;font-weight:550;font-size:14px;color:var(--muted);border-bottom:3px solid transparent}
+nav button[aria-current=true]{color:var(--sea);border-color:var(--sea);font-weight:750}
+button:hover{color:var(--sea)}button:focus-visible,summary:focus-visible{outline:3px solid #e7a12c;outline-offset:2px}
+.action{gap:11px;color:var(--muted);font-size:12px}#refresh{border-radius:10px;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line)}
+#refresh:disabled{opacity:.55}.dot{display:inline-block;height:7px;width:7px;background:currentColor;border-radius:50%;margin:0 6px 1px 0}
+main{padding-bottom:15px}.split{margin:24px 0 16px;flex-wrap:wrap}h1{font-size:23px;letter-spacing:-.5px}h2{font-size:17px;font-weight:700}h3{font-size:15px}
+small,.small,.muted,footer{color:var(--muted);font-size:12px}.row{flex-wrap:wrap}.grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.card,.hero{border-radius:18px;padding:22px 24px;min-width:0;background:#fff;border:1px solid var(--line);box-shadow:0 2px 4px #12374304}
+.hero{display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:center;position:relative;overflow:hidden;color:white;background:radial-gradient(ellipse at 95% 60%,#1e5252,#123741 55%,#102f39);border:0;padding:27px}
+.hero h2{font-size:30px;line-height:1.35;font-weight:680;margin:12px 0}
+.eyebrow{color:var(--mint);font-size:12px;letter-spacing:1px;font-weight:650}
+.hero p{color:#cfe2e4;font-size:13px;max-width:36em}
+.hero button{color:#a2f6dc;font-weight:650;padding:14px 0 0;font-size:13px}
+.gauge{width:100%;position:relative}.gauge svg{display:block;width:100%;transform:rotate(-90deg)}
+.gauge div{text-align:center;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.gauge strong{font-size:24px}.gauge span{color:#c3dedd;font-size:12px}
+.tag{display:inline-block;border-radius:6px;background:#e6f5ef;color:#086a5e;padding:3px 9px;font-size:12px;font-weight:600}
+.amber{background:#fff1d9;color:#945607}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 6px}
+.metrics b,.metrics span{display:block;overflow-wrap:anywhere}.metrics b{font-size:22px;font-weight:650;line-height:1.45}
+.metrics span{font-size:12px;color:var(--muted)}
+.meter{height:9px;overflow:hidden;border-radius:4px;background:#e1e9ec;margin:11px 0 12px;gap:2px}
+.meter i{height:100%;display:block;border-radius:2px}
+.plus{color:var(--red)}.minus{color:var(--green)}
+.ticker{gap:10px;justify-content:space-between;margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.ticker span{display:block;font-size:12px;color:var(--muted)}.ticker b{font-size:15px}
+#flow{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;gap:14px}
+#flow>div{padding:14px 18px;background:white;border:1px solid var(--line);border-radius:14px}
+#flow b{font-size:23px;display:block}#flow small{display:block}
+.block{margin-top:18px}.note{font-size:13px;line-height:1.75;color:var(--muted);margin-top:10px}
+.legend{font-size:12px;gap:14px;color:var(--muted)}
+.data{font-size:13px;padding:11px 0;display:grid;grid-template-columns:minmax(82px,1.7fr) minmax(58px,1fr) 59px 56px;gap:10px;border-bottom:1px solid #edf1f2}
+.data b{font-weight:550}.data>*:nth-child(n+3){text-align:right}
+.data .meter{margin:0;height:7px}.data small{display:block;font-size:11px}
+.data:last-child{border:0}.data.head{font-size:12px;color:var(--muted);margin-top:9px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-size:14px}details:last-child{border-bottom:0}
+.topic summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.topic summary::-webkit-details-marker{display:none}.topic summary:after{content:'＋';color:var(--muted)}
+.topic[open] summary:after{content:'−'}.topic b{flex:1}.topic em{font:600 12px monospace;color:var(--sea)}
+.topic p{font-size:13px;color:var(--muted);margin-top:6px}
+.info{margin:14px 0 0;background:#f1f7f6;border-radius:11px;padding:13px 15px;line-height:1.75;font-size:13px;color:#35555b}
+.info b{color:#087767}.links{display:flex;gap:5px;background:#eff4f4;padding:3px;border-radius:8px}
+.links button{padding:5px 10px;font-size:12px;color:var(--muted);border-radius:6px}
+.links button[aria-pressed=true]{background:white;color:var(--sea);box-shadow:0 1px 4px #122f3712}
+#watch h2{font-size:24px;margin-top:12px}.item{border-bottom:1px solid var(--line);padding:13px 0;align-items:flex-start}
+.item:last-child{border:0}.item b{min-width:76px}.item span{text-align:right}.empty{padding:28px 4px;color:var(--muted);font-size:13px}
+footer.wrap{padding-top:18px;padding-bottom:36px;display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#alert{padding:12px 16px;border-radius:12px;background:#fff3dc;color:#714711;margin-bottom:15px}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:16px 0}
+label{font-size:12px;color:var(--muted)}input{border:1px solid #bdcfd2;border-radius:9px;padding:8px 11px;color:var(--ink);width:100%;font-size:16px}
+form button{padding:10px;border-radius:10px;background:var(--sea);color:white;grid-column:1/-1}form button:hover{color:white;background:#165448}
+#studies{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#studies .metrics b{font-size:18px}
+#studies .card{padding:20px}.session{font-weight:600;color:var(--sea)}
+@media(max-width:920px){.wrap{padding-inline:16px}.grid{grid-template-columns:1fr}.top{flex-wrap:wrap;gap:2px;padding-top:11px}nav{order:4;width:100%;justify-content:space-between;gap:4px}nav button{padding:12px 2px 10px;font-size:13px}.logo{font-size:16px}.action{gap:8px}#studies{grid-template-columns:1fr}.hero{grid-template-columns:1fr 135px}.card{padding:19px}}
+@media(max-width:540px){.wrap{padding-inline:12px}.split{margin:17px 0 12px;gap:5px}h1{font-size:20px}h2{font-size:16px}.hero{padding:19px 16px;gap:10px;grid-template-columns:1fr 92px}.hero h2{font-size:22px}.hero p{font-size:12px}.gauge strong{font-size:18px}.gauge span{font-size:10px}.card,.hero{border-radius:15px}.card{padding:16px}.grid,.block{gap:12px}.block{margin-top:12px}.metrics b{font-size:19px}#flow{grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}#flow>div{padding:11px 14px}#flow b{font-size:20px}.data{grid-template-columns:1.6fr .85fr 54px 48px;gap:6px;font-size:12px}.data.head{font-size:11px}.action{font-size:11px}.logo small{font-size:9px}.ticker span{font-size:11px}.ticker b{font-size:14px}}
+</style></head>
+<body><header><div class="wrap top">
+<div class="logo"><svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#123741"/><path d="M7 23L15 14L22 20L31 9" stroke="#80e6c3" stroke-width="3" fill="none"/><path d="M8 30L16 22L23 27L31 18" stroke="#fff" fill="none" stroke-width="2.4"/></svg><div>五日波段<small>TRADINGDESK</small></div></div>
+<nav aria-label="工作区"><button data-tab="home" aria-current="true">市场复盘</button><button data-tab="list">次日观察</button><button data-tab="risk">风险管理</button><button data-tab="test">策略验证</button></nav>
+<div class="action"><span id="stamp" aria-live="polite">行情核对中</span><button id="refresh" aria-label="更新快照" title="更新快照"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 1 0-2 7M20 4v7h-7"/></svg></button></div></div></header>
+<main class="wrap">
+<div class="split"><h1 id="heading">市场复盘</h1><span id="day" class="muted">上海时间　·　仅供本人复核</span></div>
+<div id="alert" hidden role="alert"></div>
+<section id="home">
+<div class="grid">
+<article class="hero"><div><div class="eyebrow" id="phase">市场判断　 /　等待行情</div><h2 id="call">核对市场数据</h2><p id="why">没有完整行情时暂停选股，不沿用昨日名单。</p><button data-go="list">查看次日观察　→</button></div>
+<div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff25" stroke-width="8"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#82ebca" pathLength="100" stroke-dasharray="0 100" stroke-linecap="round" stroke-width="8"/></svg><div><strong id="up">—</strong><span>上涨占比</span></div></div>
+</article>
+<article class="card"><div class="row"><h2>涨跌分布</h2><small id="coverage">等待快照</small></div>
+<div id="counts" class="metrics"></div><div class="meter" id="dist"></div>
+<div id="ticker" class="ticker"></div></article></div>
+<div id="flow"></div>
+<div class="grid block"><article class="card"><div class="row"><h2>行业相对强度</h2><span class="tag">按均涨幅排序</span></div>
+<div class="data head"><span>行业 / 样本</span><span>上涨占比</span><span>均涨幅</span><span>超额¹</span></div><div id="sectors"></div><p class="small">¹ 相对沪深样本等权均值。强势行业须上涨占比 ≥60%、均涨幅为正且领先至少 1 个百分点。</p></article>
+<article class="card"><div class="row"><h2>涨停题材</h2><div class="links"><button aria-pressed="true">非一字</button><button aria-pressed="false">全部</button></div></div>
+<p class="note">点击展开题材构成。按主标签去重，名称只用于复盘。</p><div id="topics"></div><div id="focus" class="info"></div></article></div>
+</section>
+<section id="list" hidden><div class="grid">
+<article class="card"><div class="row"><h2>次日观察名单</h2><span class="tag amber">仅模拟</span></div><div id="watch"></div><div class="info" id="steps"></div></article>
+<article class="card"><h2>开盘复核</h2><div class="item"><b>09:25</b><span>核对公告、风险警示与跳空。异常即放弃。</span></div><div class="item"><b>10:00</b><span>题材需至少两只非一字涨停、板块过半上涨且跑赢沪深300。只用于人工观察。</span></div><div class="item"><b>14:30</b><span>看强度能否维持。只有一只高位股支撑时不追。</span></div><div class="item"><b>15:35 后</b><span>核对收盘日线及模拟结果，每天最多新增一只。</span></div></article></div>
+<article class="card block"><h2>方向与失效条件</h2><div id="evidence"></div>
+<p class="note">量价形态与题材热度分开评估。普跌环境只做抗跌性模拟，行业强势时观察平台回踩。不开启自动委托。</p></article></section>
+<section id="risk" hidden><div class="grid"><article class="card"><h2>模拟仓位测算</h2>
+<p class="note">自行输入假设价格，计算百股整手与含费风险。仅在浏览器计算，不会保存或提交。</p>
+<form id="calc"><label>假设入场价（元）<input id="price" type="number" min="0.01" max="9999" step="0.01" inputmode="decimal" required></label><label>计划损失上限（元）<input type="number" id="loss" min="1" max="150" value="150" required></label><button>计算可承受的模拟仓位</button></form>
+<div id="cost" aria-live="polite"></div><p class="note">佣金万 2.5 每侧最低 5 元，过户费双边万 0.1，卖出税万 5，滑点每侧万 5。实际按券商费率，跳空可能放大亏损。</p></article>
+<article class="card"><h2>风险纪律</h2><div id="limits"></div><div class="info">不摊低成本，不追高。买入日不卖；停牌或封死跌停可能超过五日。风控针对模拟组合，未接入券商。</div></article></div>
+<article class="card block"><div class="row"><h2>本次运行的模拟账本</h2><span class="tag" id="since">未开始</span></div><div id="paper"></div>
+<p class="note">模拟账本只保留在服务内存，重启后重新计数。交易日断档或除权未核实将冻结，不会使用历史回测补记。</p></article></section>
+<section id="test" hidden><div id="studies"></div>
+<article class="card block"><h2>测试范围与局限</h2>
+<p class="note">2021.08.10 – 2025.03.28 为开发期，2025.03.31 – 2026.10.21 为时间留出期。各方法独立用 15,000 元模拟，最多三只。胜率按扣费后盈利笔数计算，回撤按每日收盘权益计算。交易笔数少，行业分类为事后固定样本，留出比较存在选优偏差。</p>
+<p class="note">回测使用沪深历史行情、复权因子和交易状态。线上使用固定代码池、腾讯行情与前复权日线，成交额用收盘价和成交量估算，风险警示按名称过滤，不能精确复现历史口径。题材来自站内独立数据源。没有通过前瞻验证，不输出正式买入建议。</p></article></section>
+</main><footer class="wrap"><span>五日波段　·　v0.8　 /　 2026.12.25</span><span>数据仅供复核　·　所有买卖由本人决定</span></footer>
+<script>
+/*SCRIPT*/
+</script></body></html>
