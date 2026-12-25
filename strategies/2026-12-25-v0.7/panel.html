@@ -1,0 +1,29 @@
+<section id="view-brief" aria-label="题材复盘">
+  <div class="b7top"><span>市场复盘　/　次日观察</span><time id="b7clock">正在同步</time></div>
+  <div class="b7layout">
+    <article class="b7panel">
+      <div class="b7pair"><h1 id="b7title">核对行情中</h1><span id="b7flag" role="status">等待快照</span></div>
+      <p id="b7note">核对市场日期及快照时效后展示题材。</p>
+      <div id="b7stats"></div>
+      <div class="b7pair"><h2>题材分布</h2><div id="b7mode" role="group" aria-label="统计范围"><button aria-pressed="true">全部涨停</button><button aria-pressed="false">剔除一字</button></div></div>
+      <div id="b7list"></div>
+      <p class="b7small">按站内主标签归类，题材有交叉。柱长表示占当前范围的比例，点击查看构成。</p>
+    </article>
+    <aside class="b7side">
+      <article class="b7panel">
+        <div class="b7pair"><h2>下一交易日看什么</h2><span class="b7label">仅观察</span></div>
+        <h3 id="b7lead">待核验</h3><p id="b7reason"></p>
+        <div class="b7tip"><b>确认</b>开盘半小时后仍有至少两只非一字涨停，板块多数股票上涨，且跑赢沪深300。</div>
+        <div class="b7tip"><b>放弃</b>涨停只剩单股、集体冲高回落或市场继续转弱，取消跟踪。</div>
+        <p class="b7small">以上为人工观察条件，未做个股收益验证。</p>
+      </article>
+      <article class="b7panel">
+        <div class="b7pair"><h2>普跌日抗跌低波</h2><span class="b7label">历史模拟</span></div>
+        <div class="b7proof"><div>留出胜率<b>60%</b></div><div>扣费收益<b>+1.14%</b></div><div>最大回撤<b>1.90%</b></div></div>
+        <p>2025.03.31 – 2026.10.21 · 20 笔中 12 笔盈利。样本少，尚未前瞻验证。</p>
+        <details><summary>筛选方法与风险</summary><p>沪深有效股票上涨占比低于 15% 时，寻找当日跌幅不足 2%、20 日收益为正、日波动率最低的一只。仅限指定流动性及价格范围，排除科创板和风险警示股。次日模拟开盘，计划最长 5 个交易日，止盈止损各 4%。跳空或跌停可使损失扩大。</p><p>全程 89 笔，胜率 57.3%，最大回撤 3.11%。留出期滑点翻倍后收益 +0.79%。该方法独立于题材榜，不提供实时个股信号。</p></details>
+      </article>
+    </aside>
+  </div>
+  <footer>TradingDesk　·　研究版 0.7　 /　 题材来自站内涨停池，盘中数据会变化。买卖由本人决定。</footer>
+</section>
