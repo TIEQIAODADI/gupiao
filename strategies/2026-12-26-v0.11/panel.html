@@ -1,0 +1,75 @@
+<!-- 五日波段 v0.11 · 2026-12-26 · 同步行情、站内标签、东方财富成分及分钟估算 -->
+<section id="core" hidden>
+  <article class="night pulse-header">
+    <div>
+      <div class="kicker"><i></i> 盘中观察　/　v0.11</div>
+      <h2 id="coreTitle">龙头、中军与资金持续性</h2>
+      <p id="coreMessage"></p>
+    </div>
+    <div id="coreTime"></div>
+  </article>
+  <div id="pulseFlags" role="status"></div>
+  <div id="coreGroups"></div>
+  <article id="coreFlows">
+    <div class="row"><h2>盘中资金核对</h2><small>东方财富大单与超大单估算 · 仅供观察</small></div>
+    <div id="flowRecords"></div>
+    <p class="note">逐分钟核对累计净额，再计算三段各 5 分钟的增量。末段或最后 2 分钟为负时撤下持续标记。日线资金、成交额和分时资金分别判断。</p>
+  </article>
+  <div id="criteria">
+    <article>
+      <div class="role-icon">
+        <svg viewBox="0 0 68 36" aria-hidden="true"><path d="M2 28L15 26L27 8L41 10L52 4L65 6" stroke="#087967"/><path d="M2 32L18 30L29 31L42 19L57 20L65 14" stroke="#7ca6a4" stroke-dasharray="3 3"/></svg>
+        <h2>龙头候选</h2>
+      </div>
+      <p>先找组内最早一段涨幅领先的股票，再看其他成员随后是否走强。</p>
+      <ul>
+        <li>首段涨幅至少 1%，领先基准至少 0.8 个百分点。</li>
+        <li>随后至少 3 只跟随，且占其余样本至少 30%。</li>
+        <li>当前涨幅至少 3%，从日高回落不超过 2%。</li>
+      </ul>
+    </article>
+    <article>
+      <div class="role-icon">
+        <svg viewBox="0 0 68 36" aria-hidden="true"><path d="M9 32V14M25 32V9M41 32V12M57 32V6" stroke="#98c8c1" stroke-width="9"/><path d="M1 12L20 8L35 10L53 4L66 4" stroke="#087967"/></svg>
+        <h2>中军候选</h2>
+      </div>
+      <p>从整个成分样本寻找持续有成交、价格能守住日内均价的股票。</p>
+      <ul>
+        <li>连续三段成交额都排在组内前三。</li>
+        <li>合计至少 5,000 万元，占比达到组内等权的 1.5 倍且不低于 3%。</li>
+        <li>跑赢沪深 300 ETF，从日高回落不超过 2.5%。</li>
+      </ul>
+    </article>
+    <article>
+      <div class="role-icon">
+        <svg viewBox="0 0 68 36" aria-hidden="true"><path d="M1 29H18V21H34V14H50V5H66" stroke="#087967"/><path d="M18 25V34M34 18V34M50 9V34" stroke="#92b8ba" stroke-dasharray="3 3"/></svg>
+        <h2>估算持续流入</h2>
+      </div>
+      <p>两次采样都要通过，且第二次必须含新分钟、重叠数据一致。</p>
+      <ul>
+        <li>16 个完整分钟点，三段增量和日内累计达标。</li>
+        <li>至少 9 分钟净流入，单分钟贡献不超过正向增量的一半。</li>
+        <li>现价守住开盘价和日内成交均价。</li>
+      </ul>
+    </article>
+  </div>
+  <article id="flowLab">
+    <div class="row"><h2>试算三段资金变化</h2><span class="tag">仅在本机计算</span></div>
+    <p>输入同一股票、同一交易时段内每隔 5 分钟的累计净额，单位为万元。四个读数可拆成三段，无法单独验证连续流入。</p>
+    <form id="flowInput">
+      <label>15 分钟前<input type="number" step="any" inputmode="decimal" required></label>
+      <label>10 分钟前<input type="number" step="any" inputmode="decimal" required></label>
+      <label>5 分钟前<input type="number" step="any" inputmode="decimal" required></label>
+      <label>末次读数<input type="number" step="any" inputmode="decimal" required></label>
+      <button class="primary">计算增量</button>
+    </form>
+    <div id="flowResult" aria-live="polite"></div>
+  </article>
+  <article class="sources"><details>
+    <summary>样本要求与结果边界</summary>
+    <p>行业使用站内固定归类，最多取三个强势行业。题材取站内非一字涨停至少两家的前两组，须与同名东方财富概念成分表至少重合两只。没有完整成分清单时不指定题材核心。每组连续有效股票至少 10 只、覆盖至少 80%。</p>
+    <p>角色使用腾讯行情的四次实际采样，每段约 4 至 7 分钟。龙头只描述样本中的先后顺序，不能证明因果。中军描述成交与价格承接，无法识别交易者身份。两者可以是同一只股票。角色池与 3 至 29 元的选股池分开。</p>
+    <p>资金段门槛取 10 万元与该股当日累计成交额万分之一中的较大值。分钟数据出现断档、重复、过期、跨午休或分项不符时停止确认。收盘后仅展示当天 14:45 以后的最后一次有效记录，重启后不补造。</p>
+    <p>以上为初始研究阈值，尚未做独立分钟级样本外验证。不会改变正式候选、下单、模拟仓位或五日退出规则。</p>
+  </details></article>
+</section>

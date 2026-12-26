@@ -1,0 +1,25 @@
+<!-- 2026-12-26 · v0.12 · 沪深休市日历与站内模拟账本 -->
+<article id="holdings" hidden>
+  <div class="row"><h2>模拟持仓与到期提醒</h2><small id="recordTime"></small></div>
+  <div id="positionList"></div>
+  <div id="entryNote"></div>
+</article>
+<article class="night planner">
+  <div class="plannerBody">
+    <div class="kicker"><i></i> 交易日历　/　仅供试算</div>
+    <h2>五日持仓计划</h2>
+    <label for="entryDate">假设买入日</label>
+    <div class="dateset">
+      <input id="entryDate" type="date" required>
+      <button type="button" id="nextSession">下个交易日</button>
+    </div>
+  </div>
+  <div class="calendar">
+    <div class="row">
+      <b id="deadline" role="status"></b>
+      <small id="calendarGap"></small>
+    </div>
+    <div id="sessionRow"></div>
+    <p id="calendarHelp"></p>
+  </div>
+</article>
