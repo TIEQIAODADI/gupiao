@@ -1,0 +1,2 @@
+excluded,original_net,period,model,slots,cap_pct,initial,bp,n,wins,win_pct,payoff,return_pct,cagr_pct,dd_pct,exposure_pct,excess_years,empty_years,rejected,delayed,benchmark_pct,benchmark_cagr,benchmark_dd,double_hits,measurable,worst_year,best_year,best_net
+601138.SH,7625.67205,later,both,5,100,15000,5,14,5,35.71429,1.68177,-1.20181,-0.24156,22.79794,40.07129,3,0,0,0,-9.31213,-1.93621,40.85668,2,11,-11.79683,9.37019,1269.66691
