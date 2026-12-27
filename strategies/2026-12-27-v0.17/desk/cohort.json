@@ -1,0 +1,58 @@
+{
+  "version": "0.17.1",
+  "model": "vol_heat",
+  "signal": "2026-06-01",
+  "entry": "2026-06-02",
+  "through": "2026-09-30",
+  "capital": 15000,
+  "samples": [
+    {
+      "code": "600690",
+      "name": "海尔智家",
+      "sector": "家用电器",
+      "lots": 1,
+      "rank": 2,
+      "roe": 17.0,
+      "vol": 24.01,
+      "signal_pe": 9.8,
+      "mark_pe": 9.42,
+      "heat": 20.64
+    },
+    {
+      "code": "600887",
+      "name": "伊利股份",
+      "sector": "食品饮料",
+      "lots": 1,
+      "rank": 2,
+      "roe": 15.84,
+      "vol": 19.7,
+      "signal_pe": 14.83,
+      "mark_pe": 15.0,
+      "heat": 29.81
+    },
+    {
+      "code": "600662",
+      "name": "外服控股",
+      "sector": "社会服务",
+      "lots": 4,
+      "rank": 2,
+      "roe": 12.73,
+      "vol": 25.82,
+      "signal_pe": 13.51,
+      "mark_pe": 12.54,
+      "heat": 21.67
+    },
+    {
+      "code": "600795",
+      "name": "国电电力",
+      "sector": "公用事业",
+      "lots": 3,
+      "rank": 2,
+      "roe": 12.4,
+      "vol": 26.4,
+      "signal_pe": 6.82,
+      "mark_pe": 6.94,
+      "heat": 12.2
+    }
+  ]
+}
