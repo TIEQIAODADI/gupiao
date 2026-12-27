@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112e39">
+<meta name="release" content="20261227v14">
+<title>主板信号台 · 五日观察</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17323c;background:#f3f6f6;font:15px/1.62 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1080px,94%);margin:auto}header,.line,nav,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0 16px}b,strong{font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:20px;letter-spacing:.6px}h1:before{display:inline-block;content:"";background:linear-gradient(0deg,#108474 45%,transparent 45%);width:5px;height:19px;box-shadow:8px 0 #108474,16px 4px #62b5a3;margin-right:25px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:10px 0}h3{font-size:16px;margin-bottom:12px}small,footer,.soft{color:#58717b;font-size:13px}small{display:block}footer{padding:16px 2px 30px}
+button,select{font:inherit;color:inherit;border:1px solid #ccdada;border-radius:8px;background:white;padding:8px 14px;cursor:pointer}button:hover,select:hover{background:#e5f2ef}button:disabled{opacity:.6}button:focus-visible,select:focus-visible{outline:3px solid #e5a54b}
+nav{justify-content:start;gap:22px;border-bottom:1px solid #d6dfe1;margin-bottom:18px}nav button{border:none;background:transparent;padding:10px 3px 12px;color:#556c75;border-radius:0;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{border-color:#078171;color:#07675e;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:16px;margin:16px 0}.card{border:1px solid #dee6e7;border-radius:16px;padding:22px;background:white;overflow-wrap:anywhere;min-width:0}
+.hero{background:linear-gradient(119deg,#102b3a,#124644);color:white;border:none;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}.hero small,.hero .soft{color:#b9d7d8}.hero .flag{background:#275753;color:#c2f9e5}
+.flag{display:inline-block;background:#e2f4ee;color:#066b61;font-size:13px;border-radius:6px;padding:3px 8px}.warn{color:#93561e;background:#fff3de}.hero .warn{color:#ffe1a9;background:#584b32}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(92px,100%),1fr));margin:14px 0}.stats b{font-size:clamp(16px,2vw,21px)}.hero .stats{padding-top:15px;margin:0;border-top:1px solid #ffffff30}
+.item{border-top:1px solid #e9efef;padding:11px 0}.item:last-child{padding-bottom:0}.track{height:8px;display:flex;border-radius:5px;background:#dfe8eb;overflow:hidden;margin:9px 0}.up{color:#ba4a38}.down{color:#007767}.track i{background:#cf6652}.track i:last-child{background:#239583}
+.tag{font-size:12px;letter-spacing:1px;color:#60757c}strong.big{display:block;font-size:30px}.switch{justify-content:start;padding-bottom:14px}.switch label{font-size:13px}.switch select{padding:7px}details{margin-top:12px}summary{cursor:pointer;color:#08675e}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #e6edee;padding:13px 10px}th{color:#54707b;font-weight:500}td:first-child,th:first-child{text-align:left}tr.current{background:#eaf7f3;color:#07574c}tr.current td{font-weight:600}
+.bad{background:#fff1dc;border:1px solid #f0dbb3;padding:10px 14px;margin:12px 0;border-radius:8px;color:#7b4817}.bars{display:flex;gap:8px;align-items:center;margin:12px 0 4px;height:74px;background:linear-gradient(transparent 49%,#deebea 49%,#deebea 51%,transparent 51%)}
+.bars i{flex:1;height:100%;position:relative}.bars span{background:#cf6652;position:absolute;width:100%;border-radius:3px 3px 0 0;bottom:50%}.bars .neg{top:50%;background:#239583;border-radius:0 0 3px 3px}
+[hidden]{display:none!important}.line>*{min-width:0}.muted{margin:10px 0 0;color:#59707a;font-size:14px}#stamp{font-size:13px;color:#526971}#refresh{font-size:13px}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px;margin:12px 0}.card{padding:17px}header{padding:14px 0 4px;gap:6px}nav{gap:16px;margin-bottom:12px}nav button{font-size:14px}.hero{gap:15px}.switch{gap:6px}#clock{width:100%}.stats{gap:6px}td,th{padding:10px 8px}main,header{width:93%}}
+</style>
+<header><h1>主板信号台</h1><div class="line" id="clock"><span id="stamp" aria-live="polite">正在核对时间</span><button id="refresh">刷新数据</button></div></header>
+<main>
+<nav aria-label="视图"><button aria-pressed="true" data-id="today">今日判断</button><button aria-pressed="false" data-id="book">模拟风控</button><button aria-pressed="false" data-id="study">回测对照</button></nav>
+<section id="today"><div class="card">正在核对行情…</div></section>
+<section id="book" hidden></section>
+<section id="study" hidden>
+<div class="card">
+<h3>日线策略对照</h3>
+<div class="switch">
+<label>区间 <select id="period"><option value="extension">追加验证</option><option value="holdout">原留出期</option><option value="full">原全期</option></select></label>
+<label>单边滑点 <select id="cost"><option value="5">0.05%</option><option value="10">0.10%</option></select></label>
+<label>保护 <select id="guard"><option value="True">启用</option><option value="False">关闭 · 诊断</option></select></label>
+</div>
+<div id="results"></div>
+</div>
+<div class="grid"><div class="card"><h3>如何看这些数字</h3>每段从 15,000 元独立起算。扣除佣金、过户费、卖出印花税及滑点。盈亏比为平均盈利除以平均亏损绝对值，回撤按收盘净值测算。三连亏或回撤达 5% 时暂停新增。
+<p class="muted">旧规则含创业板，仅作对照。主板基线保留高开 1% 上限。新版剔除高开，按开盘价模拟。限价测试按昨收预挂，平开不计成交，深低开无法事后取消。</p></div>
+<div class="card"><h3>证据边界</h3>没有可回放的盘中资金和完整历史题材，表中仅覆盖日线规则。行业映射固定，有存活偏差。留出期已被多轮研究使用，追加期样本少。实际排队、停牌及跳空可能扩大损失。
+<p class="muted">日线档案来自 Hugging Face 冻结数据。行情截至 2026-12-18。历史表现无法保证未来收益。</p></div></div>
+</section>
+<footer>五日观察 · 沪深主板 · 仅模拟，由你决定是否交易<br>腾讯行情 / 站内涨停题材 / 东方财富资金估算　v0.14 · 2026-12-27</footer>
+</main>
+<script>
+'use strict';
+const version='__VERSION__', report=__STUDY__, logs=__LOGS__;
+const $=s=>document.getElementById(s);
+const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const num=(v,d=2)=>v!=null&&v!==''&&Number.isFinite(+v)?(+v).toFixed(d):'—';
+const pct=v=>v==null?'—':num(100*v,1)+'%';
+const flag=(v,w=false)=>'<span class="flag'+(w?' warn':'')+'">'+esc(v)+'</span>';
+const stat=(k,v)=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>';
+const stats=a=>'<div class="stats">'+a.map(x=>stat(...x)).join('')+'</div>';
+const card=(title,body)=>'<div class="card"><h3>'+esc(title)+'</h3>'+body+'</div>';
+const row=(name,v,note='')=>'<div class="item"><div class="line"><b>'+esc(name)+'</b><span>'+esc(v)+'</span></div>'+(note?'<small>'+esc(note)+'</small>':'')+'</div>';
+const names={prior:'旧规则',main:'主板基线',no_chase:'主板不追高开',auction:'限价测试'};
+const model=v=>v==='low'?'低波回撤':v==='platform'?'平台回踩':'—';
+const board=k=>/^(000|001|002|003|600|601|603|605)[0-9]{3}$/.test(k);
+const ident=x=>x&&board(x.code)?x.name+' '+x.code:'未确认';
+const showHealth=x=>x==null?'待复核':x?'通过':'未通过';
+function graph(series){
+  const max=Math.max(1,...series.map(x=>Math.abs(+x.net)));
+  return '<div class="bars" aria-label="模拟逐笔净盈亏">'+series.map(x=>'<i title="'+esc(x.exit+'　'+x.net+' 元')+'"><span class="'+(+x.net<0?'neg':'')+'" style="height:'+Math.abs(+x.net)*48/max+'%"></span></i>').join('')+'</div>';
+}
+function study(){
+  const rows=report.filter(r=>r.period===$('period').value&&r.bp===$('cost').value&&r.guard===$('guard').value);
+  const r=rows.find(x=>x.rule==='no_chase');
+  $('results').innerHTML='<small>'+esc(r.start+' 至 '+r.end+' · 独立起算')+'</small><div class="table"><table><thead><tr>'+['方案','交易','胜率','净收益率','最大回撤','盈亏比','去掉最佳一笔 / 元','暂停日'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(x=>'<tr class="'+(x===r?'current':'')+'">'+[names[x.rule],x.n,x.win_pct+'%',x.return_pct+'%',x.max_dd_pct+'%',x.payoff||'—',x.ex_best,x.halt||'—'].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+    '<p class="muted">'+esc('新版共 '+r.signals+' 次可测信号，跳过 '+r.skipped+' 次，净盈亏 '+r.net+' 元。')+'</p>'+
+    (r.halt?'<div class="bad">已触发保护，后续停止新增。不能将长期空仓等同于持续稳定。</div>':'')+
+    (r.guard==='False'?'<div class="bad">仅用于检查全部信号，关闭了账户连亏与回撤保护。</div>':'');
+}
+function sample(){
+  const r=report.find(x=>x.period==='extension'&&x.rule==='no_chase'&&x.bp==='5'&&x.guard==='True');
+  return card('追加验证 · 历史模拟','<small>2026.10.22 — 12.18　单边滑点 0.05%</small>'+graph(logs)+
+    '<div class="line"><small>逐笔净盈亏 / 元　红盈绿亏</small>'+flag(r.n+' 笔 · 样本少',true)+'</div>'+
+    stats([['净收益率',r.return_pct+'%'],['最大回撤',r.max_dd_pct+'%']])+'<small>预挂限价的收益差异见回测对照。</small>');
+}
+function render(data,light=false,problem=''){
+  const d=data?.daily||{},p=d.paper||{},l=d.lens||{},m=data?.market||{},pulse=d.pulse||{},rev=d.review||{};
+  const stop=!!problem||d.status==='pause'||!!p.stop||!!p.unavailable;
+  const q=!stop&&board(d.quality?.code)?d.quality:null;
+  const title=stop?'暂停观察':q?q.label:data.stage==='休市'?'休市 · 暂无计划':d.status==='empty'?'今日空仓观察':rev.label||'等待核验';
+  const note=problem||p.stop||rev.note||d.reason;
+  const hero='<div class="card hero"><div><div class="line">'+flag(data?.stage||'数据待核对',stop)+'<small>沪深主板　/　最多一只</small></div><h2>'+esc(title)+'</h2>'+
+    (q?'<b>'+esc(ident(q)+' · '+model(q.model)+' · '+q.sector)+'</b><br>':'')+'<p>'+esc(note)+'</p>'+
+    (q&&q.reasons.length?'<small>'+esc(q.reasons.join(' · '))+'</small>':'')+'</div>'+
+    (q?stats([['模拟开盘范围',num(q.floor)+' – '+num(q.ceiling)],['观察日',q.entry.slice(5)],['计划到期',q.due.slice(5)]]):
+    stats([['收盘筛选','15:35 后'],['次日复核','09:45 起'],['计划持有','≤ 5 日']]))+'</div>';
+  const steps=q?card('复核条件', [['市场情绪',q.market],['五日资金',q.money],['盘中相对强度',q.price],['两轮分钟资金',q.minute]].map(([k,v])=>row(k,showHealth(v))).join('')+
+    '<small>'+esc(d.watch?.reason||'复核不回填开盘成交。请另查公司公告。')+'</small>'):sample();
+  let body=(light?'<div class="bad">使用精简快照，完整市场数据暂不可用。</div>':'')+'<div class="grid">'+hero+steps+'</div>';
+  if(q)body+=card('模拟计划 · '+q.signal,esc('次日仅核对昨收的 97% 至 100%，最多模拟 '+q.qty+' 股。高开、深低开、昨收变化或风险标识异常即跳过。')+
+    '<small>开盘价仅用于日线模拟。盘中复核不会追溯买入，未通过时仅记录。尾盘不追价。</small>');
+  if(!stop&&(m.n||l.phase||pulse.groups)){
+    const market=flag(l.phase||'情绪待核对')+'<p class="muted">'+esc(l.why||'待跨日数据')+'</p>'+
+      (m.n?stats([['上涨家数',m.rise],['下跌家数',m.fall],['上涨占比',pct(m.breadth)]])+
+      '<div class="track"><i style="width:'+100*m.rise/m.n+'%"></i><i style="width:'+100*m.fall/m.n+'%"></i></div>'+
+      '<small>'+esc('全池覆盖 '+m.n+' / '+m.total+'　炸板率 '+pct(m.rate)+'　昨日涨停溢价 '+pct(m.premium))+'</small>':'')+
+      (l.topics||[]).map(t=>row(t.name,t.label,t.days+' 个交易日 · 非一字 '+t.free+' 家')).join('')+
+      (m.sectors||[]).slice(0,3).map(g=>row(g.name,pct(g.change),'上涨占比 '+pct(g.up)+(g.strong?' · 强势行业':''))).join('');
+    const roles=(pulse.groups||[]).map(g=>row(g.name,g.kind,'龙头 '+ident(g.leader)+'　中军 '+ident(g.anchor))).join('');
+    const flows=(pulse.flows||[]).filter(f=>board(f.code)).map(f=>row(ident(f),f.label,f.note)).join('');
+    const guards=(pulse.guards||[]).filter(f=>board(f.code)&&f.flags.length).map(f=>row(ident(f),f.label,f.flags.join(' · '))).join('');
+    body+='<div class="grid">'+card('市场情绪与主线',market)+card('龙头与中军 · 仅作背景',(pulse.mode==='recap'?flag('尾盘回顾'):'')+roles+flows+guards+
+      '<small>'+esc(pulse.message||(!roles?'需同一时段四次有效采样，证据不足时留空。':'资金为估算，领涨顺序不代表因果。'))+'</small>')+'</div>';
+  }
+  body+='<div class="grid">'+card('什么情况下放弃',row('开盘','低开超 3% 或高开','停牌、标识异常或昨收不一致也跳过。')+row('盘中','转弱或资金中断','需守住开盘价与均价、跑赢基准，涨超 3% 不追。')+row('市场','退潮暂停新增','情绪或资金证据不完整时不提高优先级。'))+
+    card('模拟纪律',row('持仓','最多 3 只','不加仓，单只成本上限 3,000 元。')+row('计划退出','−4% / +5%','T+1，最迟计划第 5 个交易日退出，跌停或停牌可能延迟。')+row('暂停新增','三连亏或回撤达 5%','跳空与卖出受阻可能扩大实际亏损。'))+'</div>';
+  $('today').innerHTML=body;
+  $('book').innerHTML=(!data||p.unavailable||!d.paper)?card('账本待核对',esc(problem||p.stop||'暂不展示余额与持仓。')):
+    card('模拟账本 · '+p.storage,(p.stop?'<div class="bad">'+esc(p.stop)+'</div>':'')+
+      stats([['已平仓',p.n],['盈利笔数',p.wins],['已实现 / 元',num(p.net)],['最大回撤',pct(p.dd)],['持仓',p.holding]])+
+      '<small>最近结算 '+esc(p.settled||'暂无')+'　日线模拟独立于人工复核，未连接下单。</small>')+
+    '<div class="grid">'+card('持仓与到期',(p.positions||[]).map(x=>row(x.name+' '+x.code,x.qty+' 股 · '+x.due+' 到期',
+    '模拟成本 '+num(x.buy)+'　止损 '+num(x.stop)+'　止盈 '+num(x.take)+(x.blocked||x.frozen||x.overdue?' · 受阻或待核实':''))).join('')||'暂无模拟持仓')+
+    card('最近六笔平仓',(p.last||[]).map(x=>row(x.code+' · '+x.reason,num(x.net)+' 元',x.entry+' — '+x.exit)).join('')||'暂无平仓记录')+'</div>';
+}
+let busy=false,timer;
+function fail(reason){
+  clearTimeout(timer);
+  $('stamp').textContent='未取得有效快照';
+  render(null,false,reason);
+}
+async function refresh(){
+  if(busy)return;
+  busy=true;$('refresh').disabled=true;
+  try{
+    for(const light of [false,true]){
+      let d;
+      try{
+        const r=await fetch('/api/snapshot'+(light?'?view=daily':''),{cache:'no-store',signal:AbortSignal.timeout(9000)});
+        if(!r.ok)continue;
+        d=await r.json();
+      }catch(e){continue}
+      if(d?.version!==version||d.daily?.version!==version||!d.daily.paper)return fail('网页与数据版本不一致，请刷新页面。');
+      const time=Date.parse(String(d.ts).replace(' ','T')+'+08:00'),now=Date.now();
+      const age=now-time,ttl=d.stage==='盘中'?180000:720000;
+      const midnight=Date.parse(d.ts.slice(0,10)+'T00:00:00+08:00')+86400000;
+      if(!Number.isFinite(age)||age < -30000||age>=ttl||now>=midnight)return fail('快照过期或时钟异常，已隐藏观察名单。');
+      clearTimeout(timer);
+      timer=setTimeout(()=>fail('快照过期，等待新数据。'),Math.min(ttl-age,midnight-now));
+      $('stamp').textContent='上海 '+d.ts;
+      render(d,light);return;
+    }
+    fail('行情服务暂不可用，稍后自动重试。');
+  }catch(e){fail('数据结构异常，已暂停展示。')}
+  finally{busy=false;$('refresh').disabled=false}
+}
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(b=>{
+    $(b.dataset.id).hidden=b!==btn;b.setAttribute('aria-pressed',String(b===btn));
+  });
+});
+document.querySelectorAll('select').forEach(s=>s.onchange=study);
+$('refresh').onclick=refresh;study();refresh();
+setInterval(()=>{if(!document.hidden)refresh()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){fail('正在重新核对行情。');refresh()}});
+</script>
+</html>
