@@ -1,0 +1,55 @@
+/* 2026-12-27 · v0.13 · cycle and historical timing monitor */
+#cycleCard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center}
+#cycleCard>div{position:relative}
+#trace13{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:7px}
+#trace13>div{display:grid;text-align:center;align-content:end;gap:5px;padding:9px 2px;background:#ffffff0c;border:1px solid #ffffff20;border-radius:9px}
+#trace13 small{color:#c1d8dc}
+#trace13 i{width:55%;display:block;margin:0 auto;border-radius:4px 4px 1px 1px;background:var(--mint)}
+#monitor small,#monitor p{line-height:1.6}
+#timeStudy>.row+.row{margin:12px 0 18px}
+#timeStudy h2{margin:6px 0}
+#timeStudy .kicker{font-size:12px;color:var(--sea)}
+#timingSample{font-size:13px;color:var(--muted)}
+#returns13>div{background:#f4f8f8;border:1px solid var(--line);border-radius:12px;padding:17px 20px}
+#returns13 strong{display:block;font:600 30px/1.25 Arial,sans-serif;margin:8px 0}
+#returns13 .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+#returns13 .metrics b{font-size:16px}
+#timingSummary{background:var(--navy);padding:19px 22px;border-radius:12px;margin:15px 0;color:white}
+#timingSummary p{color:#d7e9e7;margin:9px 0 0}
+#timingSummary .split{display:flex;overflow:hidden;border-radius:4px;height:9px;margin:12px 0}
+#timingSummary .split i{display:block}
+#timingDetail{font-size:14px;line-height:1.8}
+#monitor details{margin-top:14px}
+#phaseFields>div{display:grid;align-items:center;gap:12px;grid-template-columns:90px repeat(3,minmax(0,1fr));margin-top:14px}
+#phaseFields label{font-size:13px;color:var(--muted)}
+#phaseFields input{border:1px solid #bad0d1;border-radius:8px;margin-top:5px;background:var(--soft);width:100%;min-width:0;height:39px;padding:8px 11px;color:var(--ink)}
+#signals13 .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+#signals13 .metrics b{font-size:16px}
+.check13{padding-top:13px;margin-top:13px;border-top:1px solid var(--line)}
+#jump13{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#e3f3ed;padding:14px 18px;border-radius:12px;color:#115848}
+#jump13 button{white-space:nowrap;font-weight:600}
+#jump13.caution{background:#fff0d4;color:#81510b}
+@media(max-width:1060px){nav{gap:2px}nav button{padding:0 7px}}
+@media(max-width:900px){
+  .timingHeader{align-items:flex-start;flex-wrap:wrap;gap:10px}
+  #cycleCard{grid-template-columns:minmax(0,1fr);gap:16px}
+  #returns13 .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  #timeStudy .segments button{font-size:12px;padding:7px 9px}
+  #returns13>div{padding:13px}
+  #returns13 .metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #returns13 .metrics b{font-size:13px}
+  #returns13 strong{font-size:25px}
+  #trace13{grid-template-columns:repeat(auto-fit,minmax(16%,1fr));gap:3px}
+  #trace13 small{font-size:10px}
+  #trace13 b{font-size:12px}
+  #phaseFields>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #phaseFields b{grid-column:1/-1}
+  #phaseFields label{font-size:11px}
+  #phaseFields input{padding:5px}
+  #jump13{font-size:12px;padding:12px}
+  #timingSummary{padding:15px 12px}#timingSummary b{font-size:13px}
+  nav button{padding:0 1px;font-size:clamp(11px,3vw,13px)}
+}
+@media(max-width:360px){#returns13 .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:0}}

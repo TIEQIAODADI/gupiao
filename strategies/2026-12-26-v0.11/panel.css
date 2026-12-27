@@ -1,0 +1,77 @@
+/* 五日波段 v0.11 · 2026-12-26 · v0.11 pulse snapshot */
+.pulse-header{flex-direction:row;align-items:center;gap:22px;padding:26px 29px}
+.pulse-header h2{margin-bottom:9px}
+.pulse-header #coreTime{text-align:right;white-space:nowrap;position:relative;color:#b6e3db}
+#coreTime b{display:block;font-size:21px;color:white}
+#coreTime button,.pulse-link button{margin-top:9px}
+#criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+#criteria ul{padding-left:18px;margin:15px 0 0}
+#criteria li{margin-top:7px;line-height:1.75;font-size:13px}
+#criteria li::marker{color:var(--sea)}
+.role-icon{display:flex;align-items:center;gap:14px}
+.role-icon svg{width:52px;height:32px;fill:none;stroke-width:2.8}
+.role-icon svg path[stroke-width]{stroke-width:9}
+.pulse-link{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:14px 22px}
+.pulse-link span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.pulse-link button,#watchCore button{font-size:13px;color:var(--sea);white-space:nowrap;margin:0;padding:8px}
+#pulseFlags:empty,#coreGroups:empty{display:none}
+#coreGroups{display:grid;gap:14px}
+#pulseFlags{font-size:13px;color:var(--muted)}
+#pulseFlags .warn{margin:0}
+.corePair,.flowBins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.corePair>div{background:#f4f8f8;padding:16px 18px;border-radius:11px}
+.corePair h3{margin:8px 0 0;font-size:19px}
+.corePair h3 span{color:var(--muted);font:400 14px Arial;margin-left:8px}
+.corePair p{margin:7px 0 0;font-size:13px}
+#core .badge{display:inline-block;padding:4px 10px;font-size:12px;font-weight:600;border-radius:7px;background:#e5efef;color:var(--sea)}
+#core .badge.out,#core .badge.weak,#core .badge.burst{background:#fff0d7;color:#854813}
+#core .badge.sustained{background:#d9f4e6;color:#116344}
+#core .badge.missing,#core .badge.stale,#core .badge.mixed{background:#e9eef1;color:#495961}
+.flowRow{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.flowRow h3{margin:0}
+.flowRow .note{margin-top:7px}
+.flowBins{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.flowBins>div{padding:12px;border:1px solid var(--line);border-radius:9px}
+.flowBins b{display:block;font-size:17px;margin-bottom:7px}
+#flowInput{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:end;margin-top:16px;gap:12px}
+#flowInput label{font-size:13px;color:var(--muted)}
+#flowInput input{display:block;margin-top:7px;padding:10px;border:1px solid #bacacf;border-radius:8px;width:100%;font:16px Arial}
+#flowInput button{align-self:end;height:41px}
+#core.offline-core #criteria{grid-row:2}
+#core.offline-core #flowLab{grid-row:3}
+#core.offline-core #coreFlows{display:none}
+#watchCore .inset{margin-bottom:8px}
+@media(max-width:960px){
+  nav button{padding:0 7px}
+  #criteria{gap:10px}
+  .role-icon{gap:9px}
+  .role-icon svg{width:39px}
+  .pulse-header{padding:20px}
+}
+@media(max-width:800px){
+  #criteria,.corePair{grid-template-columns:1fr}
+  #flowInput{grid-template-columns:1fr 1fr}
+  #flowInput button{grid-column:1/-1}
+  #core.offline-core #flowLab{grid-row:auto}
+  #core.offline-core #criteria{grid-row:auto}
+  .pulse-header{flex-direction:column;align-items:start;gap:8px}
+  .pulse-header #coreTime{text-align:left;font-size:12px}
+  .pulse-header #coreTime b{display:inline-block;margin-right:10px;font-size:14px}
+}
+@media(max-width:560px){
+  nav button{font-size:12px;padding:0 1px}
+  nav button[aria-current=true]:after{left:6px;right:6px}
+  .pulse-link{padding:12px;gap:5px}
+  .pulse-link button{padding:4px}
+  .flowBins>div{padding:8px}
+  .flowBins b{font-size:13px}
+  .flowBins small{font-size:11px}
+  .corePair>div{padding:13px}
+}
+
+#coreTitle{display:flex;flex-wrap:wrap;gap:5px 22px}
+#coreTitle span{max-width:100%;text-wrap:balance}
+@media(max-width:560px){
+  #coreTitle{gap:3px 16px;font-size:19px}
+  .pulse-header{padding:17px}
+}

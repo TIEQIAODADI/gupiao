@@ -1,0 +1,47 @@
+<!-- 2026-12-27 · v0.13 · 站内复盘、腾讯行情、东方财富估算与历史分钟对照 -->
+<section id="monitor" hidden>
+  <article id="cycleCard" class="night">
+    <div>
+      <div class="kicker"><i></i> 市场情绪　/　<span id="cycleTime"></span></div>
+      <h2 id="cyclePhase"></h2>
+      <p id="cycleNote"></p>
+    </div>
+    <div id="trace13"></div>
+  </article>
+  <div id="signals13" class="grid">
+    <article><div class="row"><h2>题材延续</h2><small>近五个交易日</small></div><div id="mainlines"></div></article>
+    <article><div class="row"><h2>龙头失效预警</h2><small id="guardTime"></small></div><div id="leaderChecks"></div></article>
+  </div>
+  <article id="timeStudy">
+    <div class="row timingHeader">
+      <div><div class="kicker">历史分钟行情　/　原留出期的一部分</div><h2>尾盘和次日早盘，哪个时点更有利？</h2></div>
+      <div class="segments" id="timeModel" role="group" aria-label="信号类型">
+        <button data-mode="all" aria-pressed="true">全部</button><button data-mode="low">抗跌低波</button><button data-mode="platform">平台回踩</button>
+      </div>
+    </div>
+    <div class="row timingHeader">
+      <span id="timingSample"></span>
+      <div class="segments" id="timeSlip" role="group" aria-label="单边滑点">
+        <button data-mode="5" aria-pressed="true">滑点万 5</button><button data-mode="10">万 10</button>
+      </div>
+    </div>
+    <div class="grid" id="returns13"></div>
+    <div id="timingSummary" aria-live="polite"></div>
+    <div id="timingDetail"></div>
+    <details><summary>如何冻结名单、计算费用和处理未成交？</summary>
+      <p>信号日收盘后冻结标的。比较第一个交易日 14:50 和第二个交易日 09:45，以各自下一分钟的开盘价模拟。统一在第三个交易日 14:50 后退出，遇到受阻最多再等两日。未启用原策略的止盈止损、情绪或龙头筛选。</p>
+      <p>各自用 15,000 元独立起步，每次 100 股，含费不超过 3,000 元。避免重复持股，剔除除权变化、状态异常、流动性不足和无法成交的记录。佣金双向万 2.5，每边最低 5 元，过户费双向万 0.1，卖出印花税万 5，滑点可切换。最大回撤按每日收盘权益估算。</p>
+      <p>分钟数据来自 neigezhu，日线、复权及交易状态沿用 v0.8。固定行业分类与重复使用的留出期会引入偏差。配对样本仅用于事后比较，无法在下单前预知两个时段是否都能成交。结果不能代表新策略收益。</p>
+    </details>
+  </article>
+  <article id="trial13">
+    <div class="row"><h2>情绪判断试算</h2><small>仅本页计算，不改变观察名单</small></div>
+    <div id="phaseFields"></div>
+    <div class="inset" id="phaseResult" role="status"></div>
+    <details><summary>情绪阶段、主线和失效预警怎么判断？</summary>
+      <p>上涨占比低于 30%、炸板率不低于 40%、昨日涨停溢价不高于 −1% 为三个偏弱条件。偏强条件依次为不低于 55%、不高于 25%、不低于 1%。连续两天每天至少两项偏弱或偏强，分别标为退潮或主升。其余情况下，当日至少两项偏强且上涨占比扩大 10 个百分点，标为启动，否则标为分歧。缺少前日或任一指标则待核实。</p>
+      <p>主线候选须连续至少三天进入重点题材，首板和连板同时出现，有新增涨停，昨日样本多数上涨且均涨幅高于沪深 300 ETF。还须有对应板块当日、此前四日合计均净流入，五日至少三日净流入。缺少资金证据时保留观察。</p>
+      <p>龙头离榜后同一时段继续跟踪最多 30 分钟。观察跌破均价并回落、高位放量滞涨、分钟资金转出及中军走弱。至少两项相同风险在两轮有效记录中持续出现才触发预警。午后重新观察，尾盘记录仅供复盘。</p>
+    </details>
+  </article>
+</section>
