@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 560" role="img" aria-label="滚动五年年化收益率与最大回撤">
+<rect width="990" height="560" rx="12" fill="#f4f7fa"/>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#163344">
+<text x="30" y="41" font-size="24" font-weight="bold">连续运行五年，风险有多大？</text>
+<text x="30" y="73" >每年 6 月换仓，按起始年度分组。每个区间独立投入 15,000 元，空余现金不计息。</text>
+<text x="259" y="119" text-anchor="middle">2014–19</text>
+<text x="353" y="119" text-anchor="middle">2015–20</text>
+<text x="447" y="119" text-anchor="middle">2016–21</text>
+<text x="541" y="119" text-anchor="middle">2017–22</text>
+<text x="635" y="119" text-anchor="middle">2018–23</text>
+<text x="729" y="119" text-anchor="middle">2019–24</text>
+<text x="823" y="119" text-anchor="middle">2020–25</text>
+<text x="917" y="119" text-anchor="middle">2021–26</text>
+<text x="30" y="159" font-weight="bold" font-size="17">年化收益率</text>
+<text x="30" y="198" >低估值龙头</text>
+<rect x="215" y="173" width="88" height="38" rx="5" fill="#056a66" opacity="0.16"/>
+<text x="259" y="198" text-anchor="middle" fill="#056a66" font-weight="600">15.2%</text>
+<rect x="309" y="173" width="88" height="38" rx="5" fill="#056a66" opacity="0.09"/>
+<text x="353" y="198" text-anchor="middle" fill="#056a66" font-weight="600">4.7%</text>
+<rect x="403" y="173" width="88" height="38" rx="5" fill="#056a66" opacity="0.14"/>
+<text x="447" y="198" text-anchor="middle" fill="#056a66" font-weight="600">11.8%</text>
+<rect x="497" y="173" width="88" height="38" rx="5" fill="#056a66" opacity="0.09"/>
+<text x="541" y="198" text-anchor="middle" fill="#056a66" font-weight="600">4.5%</text>
+<rect x="591" y="173" width="88" height="38" rx="5" fill="#9e491d" opacity="0.06"/>
+<text x="635" y="198" text-anchor="middle" fill="#9e491d" font-weight="600">-0.7%</text>
+<rect x="685" y="173" width="88" height="38" rx="5" fill="#056a66" opacity="0.11"/>
+<text x="729" y="198" text-anchor="middle" fill="#056a66" font-weight="600">6.8%</text>
+<rect x="779" y="173" width="88" height="38" rx="5" fill="#056a66" opacity="0.07"/>
+<text x="823" y="198" text-anchor="middle" fill="#056a66" font-weight="600">2.0%</text>
+<rect x="873" y="173" width="88" height="38" rx="5" fill="#056a66" opacity="0.09"/>
+<text x="917" y="198" text-anchor="middle" fill="#056a66" font-weight="600">5.1%</text>
+<text x="30" y="241" >主方案</text>
+<rect x="215" y="216" width="88" height="38" rx="5" fill="#056a66" opacity="0.12"/>
+<text x="259" y="241" text-anchor="middle" fill="#056a66" font-weight="600">9.6%</text>
+<rect x="309" y="216" width="88" height="38" rx="5" fill="#9e491d" opacity="0.08"/>
+<text x="353" y="241" text-anchor="middle" fill="#9e491d" font-weight="600">-3.1%</text>
+<rect x="403" y="216" width="88" height="38" rx="5" fill="#056a66" opacity="0.14"/>
+<text x="447" y="241" text-anchor="middle" fill="#056a66" font-weight="600">12.2%</text>
+<rect x="497" y="216" width="88" height="38" rx="5" fill="#056a66" opacity="0.10"/>
+<text x="541" y="241" text-anchor="middle" fill="#056a66" font-weight="600">6.0%</text>
+<rect x="591" y="216" width="88" height="38" rx="5" fill="#056a66" opacity="0.08"/>
+<text x="635" y="241" text-anchor="middle" fill="#056a66" font-weight="600">2.9%</text>
+<rect x="685" y="216" width="88" height="38" rx="5" fill="#056a66" opacity="0.08"/>
+<text x="729" y="241" text-anchor="middle" fill="#056a66" font-weight="600">2.4%</text>
+<rect x="779" y="216" width="88" height="38" rx="5" fill="#056a66" opacity="0.07"/>
+<text x="823" y="241" text-anchor="middle" fill="#056a66" font-weight="600">1.1%</text>
+<rect x="873" y="216" width="88" height="38" rx="5" fill="#056a66" opacity="0.08"/>
+<text x="917" y="241" text-anchor="middle" fill="#056a66" font-weight="600">3.5%</text>
+<text x="30" y="284" >历史估值补测</text>
+<rect x="215" y="259" width="88" height="38" rx="5" fill="#056a66" opacity="0.17"/>
+<text x="259" y="284" text-anchor="middle" fill="#056a66" font-weight="600">16.5%</text>
+<rect x="309" y="259" width="88" height="38" rx="5" fill="#056a66" opacity="0.08"/>
+<text x="353" y="284" text-anchor="middle" fill="#056a66" font-weight="600">3.2%</text>
+<rect x="403" y="259" width="88" height="38" rx="5" fill="#056a66" opacity="0.15"/>
+<text x="447" y="284" text-anchor="middle" fill="#056a66" font-weight="600">13.2%</text>
+<rect x="497" y="259" width="88" height="38" rx="5" fill="#056a66" opacity="0.09"/>
+<text x="541" y="284" text-anchor="middle" fill="#056a66" font-weight="600">4.1%</text>
+<rect x="591" y="259" width="88" height="38" rx="5" fill="#056a66" opacity="0.10"/>
+<text x="635" y="284" text-anchor="middle" fill="#056a66" font-weight="600">5.3%</text>
+<rect x="685" y="259" width="88" height="38" rx="5" fill="#056a66" opacity="0.11"/>
+<text x="729" y="284" text-anchor="middle" fill="#056a66" font-weight="600">7.2%</text>
+<rect x="779" y="259" width="88" height="38" rx="5" fill="#056a66" opacity="0.10"/>
+<text x="823" y="284" text-anchor="middle" fill="#056a66" font-weight="600">6.2%</text>
+<rect x="873" y="259" width="88" height="38" rx="5" fill="#056a66" opacity="0.14"/>
+<text x="917" y="284" text-anchor="middle" fill="#056a66" font-weight="600">11.8%</text>
+<text x="30" y="343" font-weight="bold" font-size="17">最大回撤</text>
+<text x="30" y="382" >低估值龙头</text>
+<rect x="215" y="357" width="88" height="38" rx="5" fill="#9e491d" opacity="0.24"/>
+<text x="259" y="382" text-anchor="middle" fill="#9e491d" font-weight="600">27.1%</text>
+<rect x="309" y="357" width="88" height="38" rx="5" fill="#9e491d" opacity="0.25"/>
+<text x="353" y="382" text-anchor="middle" fill="#9e491d" font-weight="600">28.0%</text>
+<rect x="403" y="357" width="88" height="38" rx="5" fill="#9e491d" opacity="0.23"/>
+<text x="447" y="382" text-anchor="middle" fill="#9e491d" font-weight="600">25.7%</text>
+<rect x="497" y="357" width="88" height="38" rx="5" fill="#9e491d" opacity="0.28"/>
+<text x="541" y="382" text-anchor="middle" fill="#9e491d" font-weight="600">32.3%</text>
+<rect x="591" y="357" width="88" height="38" rx="5" fill="#9e491d" opacity="0.31"/>
+<text x="635" y="382" text-anchor="middle" fill="#9e491d" font-weight="600">44.1%</text>
+<rect x="685" y="357" width="88" height="38" rx="5" fill="#9e491d" opacity="0.31"/>
+<text x="729" y="382" text-anchor="middle" fill="#9e491d" font-weight="600">39.2%</text>
+<rect x="779" y="357" width="88" height="38" rx="5" fill="#9e491d" opacity="0.31"/>
+<text x="823" y="382" text-anchor="middle" fill="#9e491d" font-weight="600">44.1%</text>
+<rect x="873" y="357" width="88" height="38" rx="5" fill="#9e491d" opacity="0.27"/>
+<text x="917" y="382" text-anchor="middle" fill="#9e491d" font-weight="600">31.5%</text>
+<text x="30" y="425" >主方案</text>
+<rect x="215" y="400" width="88" height="38" rx="5" fill="#9e491d" opacity="0.22"/>
+<text x="259" y="425" text-anchor="middle" fill="#9e491d" font-weight="600">24.6%</text>
+<rect x="309" y="400" width="88" height="38" rx="5" fill="#9e491d" opacity="0.24"/>
+<text x="353" y="425" text-anchor="middle" fill="#9e491d" font-weight="600">27.6%</text>
+<rect x="403" y="400" width="88" height="38" rx="5" fill="#345e9a" opacity="0.16"/>
+<text x="447" y="425" text-anchor="middle" fill="#345e9a" font-weight="600">14.6%</text>
+<rect x="497" y="400" width="88" height="38" rx="5" fill="#9e491d" opacity="0.21"/>
+<text x="541" y="425" text-anchor="middle" fill="#9e491d" font-weight="600">22.8%</text>
+<rect x="591" y="400" width="88" height="38" rx="5" fill="#9e491d" opacity="0.21"/>
+<text x="635" y="425" text-anchor="middle" fill="#9e491d" font-weight="600">22.9%</text>
+<rect x="685" y="400" width="88" height="38" rx="5" fill="#9e491d" opacity="0.25"/>
+<text x="729" y="425" text-anchor="middle" fill="#9e491d" font-weight="600">27.9%</text>
+<rect x="779" y="400" width="88" height="38" rx="5" fill="#9e491d" opacity="0.25"/>
+<text x="823" y="425" text-anchor="middle" fill="#9e491d" font-weight="600">28.6%</text>
+<rect x="873" y="400" width="88" height="38" rx="5" fill="#345e9a" opacity="0.17"/>
+<text x="917" y="425" text-anchor="middle" fill="#345e9a" font-weight="600">16.4%</text>
+<text x="30" y="468" >历史估值补测</text>
+<rect x="215" y="443" width="88" height="38" rx="5" fill="#9e491d" opacity="0.21"/>
+<text x="259" y="468" text-anchor="middle" fill="#9e491d" font-weight="600">22.8%</text>
+<rect x="309" y="443" width="88" height="38" rx="5" fill="#9e491d" opacity="0.20"/>
+<text x="353" y="468" text-anchor="middle" fill="#9e491d" font-weight="600">21.1%</text>
+<rect x="403" y="443" width="88" height="38" rx="5" fill="#9e491d" opacity="0.21"/>
+<text x="447" y="468" text-anchor="middle" fill="#9e491d" font-weight="600">21.8%</text>
+<rect x="497" y="443" width="88" height="38" rx="5" fill="#9e491d" opacity="0.26"/>
+<text x="541" y="468" text-anchor="middle" fill="#9e491d" font-weight="600">30.4%</text>
+<rect x="591" y="443" width="88" height="38" rx="5" fill="#9e491d" opacity="0.31"/>
+<text x="635" y="468" text-anchor="middle" fill="#9e491d" font-weight="600">38.6%</text>
+<rect x="685" y="443" width="88" height="38" rx="5" fill="#9e491d" opacity="0.31"/>
+<text x="729" y="468" text-anchor="middle" fill="#9e491d" font-weight="600">39.2%</text>
+<rect x="779" y="443" width="88" height="38" rx="5" fill="#9e491d" opacity="0.31"/>
+<text x="823" y="468" text-anchor="middle" fill="#9e491d" font-weight="600">39.5%</text>
+<rect x="873" y="443" width="88" height="38" rx="5" fill="#9e491d" opacity="0.24"/>
+<text x="917" y="468" text-anchor="middle" fill="#9e491d" font-weight="600">26.4%</text>
+<text x="30" y="518" >橙色代表年化亏损或最大回撤超过 20%。相邻区间重叠四年。</text>
+<text x="30" y="543" font-size="13">首个区间有未能按期卖出的持仓，按期末市值计。后续区间未使用该笔资金。</text>
+</g>
+</svg>
