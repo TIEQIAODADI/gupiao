@@ -1,0 +1,10 @@
+#davis .hero a{color:#d1fbef;font-weight:600;text-underline-offset:4px}
+#samples{margin-top:14px}#samples h3{margin:0}#longDates{margin:10px 0 16px}
+#longRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#longRows article{border:1px solid #dfe8e7;padding:16px;border-radius:12px}
+#longRows .stats{margin:12px 0;grid-template-columns:repeat(3,1fr)}
+#longRows .stats b{font-size:17px}
+#longRows .meter{height:6px;background:#e6efee;border-radius:6px;overflow:hidden;margin:4px 0 8px}
+#longRows .meter i{display:block;height:100%;background:#178479}
+#comparison{scroll-margin-top:14px}
+@media(max-width:730px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}nav button{padding:11px 0;font-size:clamp(12px,4vw,14px)}#longRows{grid-template-columns:1fr}#longRows article{padding:11px}#longRows .stats b{font-size:15px}#longRows small{font-size:12px}}

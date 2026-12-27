@@ -1,0 +1,19 @@
+<section id="davis" hidden>
+  <div class="card hero">
+    <div class="line"><span class="flag">长线研究 · v0.17.1</span><small>模拟观察　/　不下单</small></div>
+    <div><h2>低估值行业龙头</h2><p>每年 6 月筛选，按波动率控制仓位，估值过热时复核退出。</p></div>
+    <div class="line"><small>沪深主板 · 最多 5 只 · 每个行业 1 只</small><a href="#comparison">查看回测 ↓</a></div>
+  </div>
+  <div class="card" id="samples">
+    <div class="line"><h3>年度样本跟踪</h3><span id="longMode" class="flag warn">等待快照</span></div>
+    <p id="longDates" class="soft"></p>
+    <div id="longRows"></div>
+    <p class="bad">后续财报、总市值和退出记录尚未核验。报价只作观察，不据此续算净值、认定仍在持仓或生成买卖指令。</p>
+    <details><summary>筛选条件和退出规则</summary>
+    <p>非金融行业营收前三，两年盈利且 ROE 均至少 12%，经营现金流为正。年报估值不超过 30 倍，低于行业中位数且不高于自身前三年同月中位数。</p>
+    <p>单只预算上限 20%，近 60 日年化波动超过 20% 时按反比缩减。年报估值达到锁定中位数的 1.5 倍后于次日开盘尝试退出，受阻顺延。本轮不补仓。</p>
+    <p>历史估值按总市值除以已披露的年度净利润计算。6 月样本固定按 1.5 万元模拟，下方参数只用于回测比较。</p></details>
+  </div>
+  <div id="comparison"></div>
+  <footer>2026-12-27 · 长线观察与五日模拟账本分开。重用历史区间，回测无法保证未来收益。</footer>
+</section>
