@@ -1,5 +1,6 @@
 """Local-only browser smoke test. No access to the service or outside quotes."""
 import argparse
+from unittest.mock import patch
 import datetime as dt
 from playwright.sync_api import sync_playwright
 import release
@@ -51,7 +52,8 @@ def check(chromium):
         d,seed=live()
         seed['watch']['name']='<img src=x onerror=alert(1)>'
         desk.seed=seed
-        desk.publish(AT,'wait','',AT.date().isoformat(),stage='盘中',
+        with patch.object(E,'now',return_value=AT):
+            desk.publish(AT,'wait','',AT.date().isoformat(),stage='盘中',
                      analysis=dict(lens=d['lens'],pulse=d['pulse'],live=d['review']))
         sample=desk.last
         click('刷新数据')

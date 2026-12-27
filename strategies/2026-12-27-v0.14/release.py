@@ -51,8 +51,13 @@ def engine():
     for key in ('pulse','lens'):
         s=once(s,"daily=dict(data['daily'],"+key+"=None)",
                  "daily=dict(data['daily'],quality=None,"+key+"=None)")
+    # 2026-12-27 v0.14.1. The quote batch may finish several seconds after
+    # collection starts. Keep the conservative snapshot age, validate at publication.
+    original=s
+    s=once(s,"review_quality(daily,self.seed,at)",
+             "review_quality(daily,self.seed,now() if stage=='盘中' else at)")
     ast.parse(s)
-    return (*earlier,old.bind(base),base),s
+    return (*earlier,old.bind(base),base,old.bind(original),original),s
 
 
 def page():

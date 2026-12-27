@@ -74,12 +74,39 @@ class Quality(unittest.TestCase):
             s['flow'].update(update)
             self.assertFalse(E.review_quality(d,s,AT)['money'])
 
+    def test_collection_latency(self):
+        d,s=live()
+        desk=E.Desk({K:''})
+        desk.seed=s
+        started=AT-dt.timedelta(seconds=7)
+        with patch.object(E,'now',return_value=AT+dt.timedelta(seconds=3)):
+            desk.publish(started,'wait','',DAY,stage='盘中',analysis=dict(lens=d['lens'],pulse=d['pulse'],live=d['review']))
+            self.assertEqual(desk.get()['daily']['quality']['label'],'可人工复核')
+            self.assertEqual(desk.get()['ts'],started.strftime('%Y-%m-%d %H:%M:%S'))
+        with patch.object(E,'now',return_value=started+dt.timedelta(seconds=181)):
+            self.assertIsNone(desk.get(True)['daily']['quality'])
+        with patch.object(E,'now',return_value=started+dt.timedelta(seconds=1)):
+            desk.publish(started,'wait','',DAY,stage='盘中',analysis=dict(lens=d['lens'],pulse=d['pulse'],live=d['review']))
+            self.assertIsNone(desk.get()['daily']['quality'])
+
+    def test_lunch_boundary(self):
+        d,s=live()
+        desk=E.Desk({K:''})
+        desk.seed=s
+        stamp=AT.replace(hour=11,minute=30)
+        for key in ('pulse','lens'):d[key]['asof']=stamp.isoformat()
+        with patch.object(E,'now',return_value=stamp):
+            desk.publish(stamp,'wait','',DAY,stage='盘中',analysis=dict(lens=d['lens'],pulse=d['pulse'],live=d['review']))
+            self.assertEqual(desk.get()['daily']['quality']['label'],'可人工复核')
+        with patch.object(E,'now',return_value=stamp+dt.timedelta(seconds=61)):
+            self.assertIsNone(desk.get()['daily']['quality'])
+
     def test_expiry(self):
         d,s=live()
         desk=E.Desk({K:''})
         desk.seed=s
-        desk.publish(AT,'wait','',DAY,stage='盘中',analysis=dict(lens=d['lens'],pulse=d['pulse'],live=d['review']))
         with patch.object(E,'now',return_value=AT):
+            desk.publish(AT,'wait','',DAY,stage='盘中',analysis=dict(lens=d['lens'],pulse=d['pulse'],live=d['review']))
             self.assertEqual(desk.get(True)['daily']['quality']['label'],'可人工复核')
         for at in [AT+dt.timedelta(seconds=181),AT.replace(day=29),AT-dt.timedelta(minutes=1)]:
             with patch.object(E,'now',return_value=at):
