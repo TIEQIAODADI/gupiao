@@ -1,0 +1,9 @@
+app/config.json
+*.sqlite*
+*.db*
+*.log
+backup/
+.env*
+__pycache__/
+data/
+.cache/

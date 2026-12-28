@@ -13,6 +13,33 @@
 
 本仓库为公开内容。请勿加入密码、API 密钥、证券账户截图、身份证件或私人联系方式。
 
+## 成果导航 · 2026-12-28
+
+| 内容 | 入口 |
+|---|---|
+| TradingDesk v0.19 可运行网站 | [启动与测试](tradingdesk/README.md) · [后端](tradingdesk/app/server.py) · [网页](tradingdesk/app/static/index.html) |
+| 首回踩日线、分时与组合研究 | [报告](strategies/2026-12-28-v0.19/README.md) · [结果](strategies/2026-12-28-v0.19/results.csv) · [模拟成交](strategies/2026-12-28-v0.19/trades.csv) |
+| 布林带与 RSI v1.1 | [报告](research/2026-12-25-boll-rsi-v1.1/BOLL-RSI.md) · [24 组汇总](research/2026-12-25-boll-rsi-v1.1/summary.csv) · [源码与明细](research/2026-12-25-boll-rsi-v1.1/) |
+| ETF 波段 v1.0 | [报告](research/2026-12-25-etf-v1.0/ETF-review.md) · [36 组汇总](research/2026-12-25-etf-v1.0/summary.csv) · [源码与明细](research/2026-12-25-etf-v1.0/) |
+| 归档验证 | [测试记录与复现边界](tradingdesk/VERIFICATION.md) · [跨研究对账](research/verify.py) · [校验清单](tradingdesk/SHA256SUMS) |
+
+当前完整站点从 `tradingdesk/app/server.py` 启动。历史研究中的仓位、权益和成交均为模拟。不同区间及费率情景可能重复使用相同交易，不应相加。报告中的日期只适用于各自的数据截止日。
+
+### 历史独立分支
+
+下表链接固定到归档当日的 Git 提交，保留原 PR 的审阅状态。现行页面和服务端已收录在上方的完整站点目录。
+
+| 版本 | 研究与代码 | 评审 |
+|---|---|---|
+| v0.1 | [放量突破](https://github.com/TIEQIAODADI/gupiao/blob/31433744cfca23a834b34dd3855f5d9117a097c8/strategies/2026-12-23-v0.1/README.md) | [#1](https://github.com/TIEQIAODADI/gupiao/pull/1) |
+| v0.13 | [情绪、主线、龙头中军与模拟风控](https://github.com/TIEQIAODADI/gupiao/blob/3db22704f4ae88afde16dc7ead1d4a380bf5b1d1/strategies/2026-12-27-v0.13/README.md) | [#6](https://github.com/TIEQIAODADI/gupiao/pull/6) |
+| v0.14 | [主板筛选、开盘模拟与信号台](https://github.com/TIEQIAODADI/gupiao/blob/403cfd44f4c8dfc43923c93cbe16809ae50cd17f/strategies/2026-12-27-v0.14/README.md) | [#7](https://github.com/TIEQIAODADI/gupiao/pull/7) |
+| v0.15 | [戴维斯双击与集中风险](https://github.com/TIEQIAODADI/gupiao/blob/c65538adf06c031a22bb0ed7a4727275b760f3ea/strategies/2026-12-27-v0.15/README.md) | [#8](https://github.com/TIEQIAODADI/gupiao/pull/8) |
+| v0.16 | [低估值行业龙头与盈利改善](https://github.com/TIEQIAODADI/gupiao/blob/d664813cebbbc3b9773559c654bd11c8a900fbbf/strategies/2026-12-27-v0.16/README.md) | [#9](https://github.com/TIEQIAODADI/gupiao/pull/9) |
+| v0.17 | [波动率仓位与估值退出](https://github.com/TIEQIAODADI/gupiao/blob/521716427fd5a115e003968a5f66bcd76c1ff1b9/strategies/2026-12-27-v0.17/README.md) | [#10](https://github.com/TIEQIAODADI/gupiao/pull/10) |
+| v0.17.1 | [长线样本跟踪与交互回测](https://github.com/TIEQIAODADI/gupiao/blob/f49177f04dcf8b677168d3481c99b723ccfeeb81/strategies/2026-12-27-v0.17/desk/README.md) | [#11](https://github.com/TIEQIAODADI/gupiao/pull/11) |
+| v0.18 | [盘中两轮价量核验与过期撤回](https://github.com/TIEQIAODADI/gupiao/blob/12e88dd961ae2bf2d228d83053e33a74a8494c78/strategies/2026-12-27-v0.18/README.md) | [#12](https://github.com/TIEQIAODADI/gupiao/pull/12) |
+
 ## 当前版本
 
 [首回踩独立研究 v0.19 · 2026-12-28](strategies/2026-12-28-v0.19/README.md) 使用新浪日线及 5 分钟行情，比较日线、分时和跨日组合。收益对滑点敏感，分时样本有限，仅提供模拟观察和去重提醒。线上另核对腾讯行情。
