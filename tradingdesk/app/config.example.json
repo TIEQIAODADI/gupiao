@@ -1,0 +1,8 @@
+{
+  "notify": {
+    "enabled": false,
+    "dingtalk": "",
+    "dingtalk_keyword": ""
+  },
+  "deploy_token": ""
+}

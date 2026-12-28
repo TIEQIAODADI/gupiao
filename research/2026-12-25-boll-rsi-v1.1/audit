@@ -1,0 +1,8 @@
+qinglengfengbao-adj_factor.parquet: OK
+qinglengfengbao-daily.parquet: OK
+stock_basic.parquet: OK
+index_daily.parquet: OK
+st.zip: OK
+dates/stocks/rows/delisted DatetimeIndex(['2021-05-17', '2026-10-21'], dtype='datetime64[us]', name='date', freq=None) 1317 5238 6430250 19
+invalid or zero 9051
+no factor 977 no status 0
