@@ -1,0 +1,13 @@
+period,model,signals,observed,hits,hit_pct
+early,quality,182,171,54,31.579
+early,growth,86,82,32,39.024
+early,value,154,144,44,30.556
+early,both,65,62,25,40.323
+later,quality,145,127,22,17.323
+later,growth,54,47,8,17.021
+later,value,129,113,22,19.469
+later,both,46,39,8,20.513
+full,quality,327,298,76,25.503
+full,growth,140,129,40,31.008
+full,value,283,257,66,25.681
+full,both,111,101,33,32.673
